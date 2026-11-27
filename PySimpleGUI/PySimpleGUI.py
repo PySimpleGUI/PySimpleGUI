@@ -54,14 +54,15 @@
 
 """
 
-version = "6.4"
+version = "6.4.1"
 
 
 
 """
 Changelog since last major release
 
-6.4         02-Nov-2026 Version 6.4 release.                                                             
+6.4         02-Nov-2026 Version 6.4 release.  
+6.4.1       03-Nov-2026 Changed setting DPI Awareness to include support for Windows 11+                                                           
 """
  
 
@@ -19782,10 +19783,15 @@ def set_options(icon=None, button_color=None, element_size=(None, None), button_
 
     if dpi_awareness is True:
         if running_windows():
-            if platform.release() == "7":
-                ctypes.windll.user32.SetProcessDPIAware()
-            elif platform.release() == "8" or platform.release() == "10":
-                ctypes.windll.shcore.SetProcessDpiAwareness(1)
+            try:
+                win_ver = int(platform.release())
+
+                if platform.release() == 7:
+                    ctypes.windll.user32.SetProcessDPIAware()
+                elif win_ver >= 8:
+                    ctypes.windll.shcore.SetProcessDpiAwareness(1)
+            except:     # likely due to cast
+                pass
 
     if scaling is not None:
         DEFAULT_SCALING = scaling

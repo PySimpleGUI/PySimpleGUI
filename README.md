@@ -17,6 +17,21 @@ That process is now complete. The next question was what to do with the code, do
 See the **History** section below for a summary of the PySimpleGUI history.
 
 
+## PySimpleGUI Anywhere - your programs in a browser
+
+PySimpleGUI programs now run in a web browser - on a phone, an iPad or Android tablet, or any computer with a current browser - with
+nothing to install.  Python runs inside the browser tab (Pyodide) and a stand-in for tkinter draws the windows, so your program and
+PySimpleGUI itself run unchanged.
+
+* **Try it** - go to [PySimpleGUI.net](https://PySimpleGUI.net) and drag in a `.py` file, paste your code, or give it a GitHub link.
+* **Share it** - put `https://pysimplegui.net/?` in front of a program's GitHub address and anyone can run it with one click.  This one runs
+  the All Elements demo:
+  https://pysimplegui.net/?https://github.com/PySimpleGUI/PySimpleGUI/blob/master/DemoPrograms/Demo_All_Elements.py
+* **Browsers** - Chrome or Edge 137+, Firefox 153+, Safari on iOS / iPadOS / macOS 27+.  A program that talks to a piano or keyboard (MIDI)
+  needs the free MIDIWeb Browser app on an iPad or iPhone; Android and Chrome / Edge need nothing extra.
+* **What's different in a browser** - threads take turns, a program can't start other programs or look through your files (it can open a
+  file you hand it), and it can only read web addresses from sites that allow it.  The details: [Where it runs](https://pysimplegui.net/where.html).
+
 # PySimpleGUI 6
 
 <div>
@@ -211,7 +226,7 @@ A common question today is whether a GUI library still matters when an AI can wr
 
 The idea came from Claude: a PySimpleGUI program is short and always follows the same pattern - a layout, a window, an event loop. The same window written directly in tkinter takes more lines and more decisions, and that's more for an AI to get wrong. Short code is also easier for a person to read and check.
 
-That's a hypothesis, not a result. Claude also proposed a test that has an AI write the same programs both ways and compares how often they work. I'm planning to run it and post what I find. Details may change.  I'm certainly aware that these LLMs are particularlyi skilled at making users feel right, smart, on the right track, when that may not match up with reality.  
+That's a hypothesis, not a result. Claude also proposed a test that has an AI write the same programs both ways and compares how often they work. I'm planning to run it and post what I find. Details may change.  I'm certainly aware that these LLMs are particularly skilled at making users feel right, smart, on the right track, when that may not match up with reality.  
 
 
 ---------------------------
@@ -240,7 +255,7 @@ My background is in Silicon Valley startups—building products, shipping softwa
 - February 2024 – Version 5 (commercial launch)
 - April 2026 – Version 6
 
-There’s an [Announcements Issue](https://github.com/PySimpleGUI/PySimpleGUI/issues/142) on GitHub that I’ve used like a running blog. It has grown to over 1,700 entries documenting the project in detail. To make reading it easier, a snapshot is posted in the documnation under the tab [Announcements 2018-2024](https://docs.pysimplegui.com/githubannouncements/).  
+There’s an [Announcements Issue](https://github.com/PySimpleGUI/PySimpleGUI/issues/142) on GitHub that I’ve used like a running blog. It has grown to over 1,700 entries documenting the project in detail. To make reading it easier, a snapshot is posted in the documentation under the tab [Announcements 2018-2024](https://docs.pysimplegui.com/githubannouncements/).  
 
 ## Funding Reality
 
