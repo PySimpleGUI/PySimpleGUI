@@ -62,7 +62,11 @@ version = "6.4.1"
 Changelog since last major release
 
 6.4         02-Nov-2026 Version 6.4 release.  
-6.4.1       03-Nov-2026 Changed setting DPI Awareness to include support for Windows 11+                                                           
+6.4.1       03-Nov-2026 Changed setting DPI Awareness to include support for Windows 11+
+6.4.1       05-Dec-2026 Claude: Security fix - importing PySimpleGUI no longer turns off HTTPS certificate checking for the whole program.
+                        Removed  ssl._create_default_https_context = ssl._create_unverified_context.  PySimpleGUI's own downloads (GitHub version
+                        check, PyPI version) now use a certificate-checking SSL context of their own.
+                                                           
 """
  
 
@@ -144,9 +148,8 @@ except:
 import urllib.request
 import urllib.error
 import urllib.parse
-# Need ssl so that network access using urllib doesn't get errors (was happening on the Mac)
+# ssl: PySimpleGUI's own downloads check certificates with a context of their own (_net_ssl_context).  Python's global default is never changed.
 import ssl
-ssl._create_default_https_context = ssl._create_unverified_context
 
 # import re
 import ctypes
@@ -24177,6 +24180,31 @@ def execute_restart(your_filename, parms=''):
 
 UA_FOR_URLLIB = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 
+def _net_ssl_context():
+    """
+    The SSL context PySimpleGUI uses for its own downloads.  Certificates are always checked.
+    Uses the system's CA certificates plus certifi's bundle when certifi (or pip's copy of it) can be imported.  The python.org Mac
+    build has no system CA certificates until its "Install Certificates.command" is run - certifi covers that case.
+    Python's global default context is left alone, so HTTPS calls made by the rest of the program are not affected.
+
+    :return:    A certificate-checking SSL context
+    :rtype:     ssl.SSLContext
+    """
+    context = ssl.create_default_context()
+    try:
+        import certifi
+    except ImportError:
+        try:
+            from pip._vendor import certifi
+        except ImportError:
+            certifi = None
+    if certifi is not None:
+        try:
+            context.load_verify_locations(cafile=certifi.where())
+        except Exception:
+            pass
+    return context
+
 def net_download_file(url, encoding='utf-8', raise_exception_on_error=False, specific_version=None):
     """
     Download a file located at a URL on the network
@@ -24194,7 +24222,7 @@ def net_download_file(url, encoding='utf-8', raise_exception_on_error=False, spe
 
     try:
         req = urllib.request.Request(url, headers={'User-Agent': UA_FOR_URLLIB})
-        res = urllib.request.urlopen(req)
+        res = urllib.request.urlopen(req, context=_net_ssl_context())
         data = res.read()
         if encoding:
             data = data.decode(encoding)
@@ -25331,7 +25359,7 @@ def execute_pip_get_pypi_package_version(package):
     """
     try:
         url = f'https://pypi.org/pypi/{package}/json'
-        response = urllib.request.urlopen(url)
+        response = urllib.request.urlopen(url, context=_net_ssl_context())
         data = json.load(response)
         return data['info']['version']
     except Exception as e:
