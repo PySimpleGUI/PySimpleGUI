@@ -54,18 +54,14 @@
 
 """
 
-version = "6.4.1"
+version = "6.5"
 
 
 
 """
 Changelog since last major release
 
-6.4         02-Nov-2026 Version 6.4 release.  
-6.4.1       03-Nov-2026 Changed setting DPI Awareness to include support for Windows 11+
-6.4.1       05-Dec-2026 Claude: Security fix - importing PySimpleGUI no longer turns off HTTPS certificate checking for the whole program.
-                        Removed  ssl._create_default_https_context = ssl._create_unverified_context.  PySimpleGUI's own downloads (GitHub version
-                        check, PyPI version) now use a certificate-checking SSL context of their own.
+6.5         05-Dec-2026 Version 6.5 release.  
                                                            
 """
  
